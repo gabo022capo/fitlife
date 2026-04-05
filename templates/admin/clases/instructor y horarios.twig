@@ -1,0 +1,15 @@
+{# templates/admin/clases/new.html.twig #}
+{% extends 'dashboard.html.twig' %}
+
+{% block body %}
+    <h1>Programar Nueva Clase</h1>
+
+    {{ form_start(form) }}
+        <div class="form-group">
+            {{ form_row(form.nombre) }}
+            {{ form_row(form.instructor) }} {# Esto saldrá como un select #}
+            {{ form_row(form.horario) }}
+        </div>
+        <button class="btn btn-primary">Guardar Clase</button>
+    {{ form_end(form) }}
+{% endblock %}

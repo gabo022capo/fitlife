@@ -27,7 +27,10 @@ class Clase
 
     #[ORM\ManyToOne(targetEntity: Personal::class)]
     #[ORM\JoinColumn(name: 'instructor_id', referencedColumnName: 'id', nullable: false)]
-    private Personal $instructor;
+
+    #[ORM\ManyToOne(targetEntity: Instructor::class, inversedBy: 'clases')]
+    #[ORM\JoinColumn(name: 'instructor_id', referencedColumnName: 'id', nullable: false)]
+    private Instructor $instructor;
 
     #[ORM\Column(type: 'string', length: 100, nullable: true)]
     private ?string $horario = null;

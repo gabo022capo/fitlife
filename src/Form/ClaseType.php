@@ -3,7 +3,7 @@
 namespace App\Form;
 
 use App\Entity\Clase;
-use App\Entity\Personal;
+use App\Entity\Instructor; 
 use App\Repository\PersonalRepository;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
@@ -50,6 +50,24 @@ class ClaseType extends AbstractType
                 'label' => 'Activa',
                 'required' => false,
             ])
+      
+            ->add('nombre', TextType::class, ['label' => 'Nombre de la clase'])
+            ->add('descripcion', TextareaType::class, [
+                'label' => 'Descripción',
+                'required' => false,
+                'attr' => ['rows' => 3],
+            ])
+            ->add('capacidadMax', IntegerType::class, [
+                'label' => 'Capacidad máxima',
+                'attr' => ['min' => 1],
+            ])
+            ->add('horario', TextType::class, ['label' => 'Horario']) // O DateTimeType si lo prefieres
+            ->add('instructor', EntityType::class, [
+                'class' => Instructor::class,
+                'choice_label' => 'nombre', // Mostrará el nombre del instructor en el select
+                'label' => 'Asignar Instructor',
+                'placeholder' => 'Seleccione un instructor',
+            ]);
         ;
     }
 
